@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 min-h-screen flex justify-center items-center p-4 text-gray-800">
+    
+    <div class="glass p-8 rounded-3xl shadow-2xl w-full max-w-lg relative overflow-hidden">
+        <!-- Decorative circles -->
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-white/30 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-purple-400/30 rounded-full blur-2xl pointer-events-none"></div>
+
+        <header class="text-center mb-8 relative z-10">
+            <h1 class="text-3xl font-bold text-white drop-shadow-md">
+                <i class="fas fa-cloud-sun mr-2 text-yellow-300"></i>
+                Weather Forecast
+            </h1>
+        </header>
+        
+        <div class="flex gap-3 mb-8 relative z-10">
+            <input type="text" id="city-input" placeholder="Search city..."
+                class="flex-1 p-3.5 bg-white/60 border-none rounded-xl text-gray-800 placeholder-gray-500 outline-none focus:bg-white/80 focus:ring-2 focus:ring-white/50 transition-all shadow-sm">
+            <button id="search-btn"
+                class="px-6 py-3.5 bg-white/20 hover:bg-white/40 text-white font-semibold rounded-xl transition-all shadow-sm backdrop-blur-sm border border-white/30 group">
+                <i class="fas fa-search group-hover:scale-110 transition-transform"></i>
+            </button>
+        </div>
+
+        <div id="error-message"
+            class="bg-red-500/80 text-white p-3 rounded-xl mb-6 text-center hidden backdrop-blur-sm animate-fade-in shadow-lg"></div>
+        
+        <div id="loading"
+            class="text-center text-white text-lg my-8 hidden animate-pulse font-medium">
+            <i class="fas fa-spinner fa-spin mr-2"></i> Fetching weather...
+        </div>
+
+        <div id="weather-container" class="hidden animate-fade-in relative z-10">
+            <div class="text-center mb-8 pb-6 border-b border-white/20">
+                <h2 id="city-name" class="text-3xl mb-2 text-white font-bold drop-shadow-sm tracking-wide">City Name</h2>
+
+                <div class="flex flex-col items-center gap-2">
+                    <div class="text-7xl font-bold text-white drop-shadow-lg my-4">
+                        <span id="current-temp">--</span>
+                        <span class="text-4xl align-top">°C</span>
+                    </div>
+
+                    <div class="text-white/90 text-lg font-medium bg-white/10 px-4 py-1 rounded-full backdrop-blur-sm">
+                        <p id="weather-condition">Condition</p>
+                    </div>
+
+                    <div class="flex gap-6 mt-6 text-white font-medium">
+                        <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
+                            <i class="fas fa-wind text-blue-200"></i>
+                            <span><span id="wind-speed">--</span> km/h</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-lg backdrop-blur-sm">
+                            <i class="fas fa-tint text-blue-200"></i>
+                            <span><span id="humidity">--</span>%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forecast-section">
+                <h3 class="mb-4 text-white font-semibold text-lg flex items-center gap-2">
+                    <i class="far fa-calendar-alt"></i> 7-Day Forecast
+                </h3>
+                <div id="forecast-container" class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+                    <!-- Forecast items injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
